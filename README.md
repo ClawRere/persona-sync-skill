@@ -17,22 +17,13 @@ SkillHub → 搜索 persona-sync → 一键安装
 
 ### 方式二：手动安装
 
-1. 下载 `.skill` 包
-2. 放入 skills 目录
+1. 下载 `.skill` 包放入 skills 目录
 
 ## 快速开始
 
 ### Step 1：创建配置文件
 
-```bash
-# 复制配置模板
-cp references/config_template.yaml ~/.qclaw/workspace/persona_sync_config.yaml
-
-# 编辑配置，填入你的 GitHub token 和仓库地址
-vim ~/.qclaw/workspace/persona_sync_config.yaml
-```
-
-配置文件示例：
+复制 `references/config_template.yaml` → `~/.qclaw/workspace/persona_sync_config.yaml`，填入 GitHub token 和仓库地址。
 
 ```yaml
 repo_url: "https://github.com/YOUR_NAME/agent-persona.git"
@@ -41,9 +32,9 @@ branch: "master"
 memory_days: 14
 ```
 
-⚠️ **安全提示**：`persona_sync_config.yaml` 包含 token，务必加入 `.gitignore`！
+⚠️ `persona_sync_config.yaml` 包含 token，务必加入 `.gitignore`！
 
-### Step 2：备份人格到 GitHub
+### Step 2：备份人格
 
 ```bash
 python -X utf8 scripts/sync_to_github.py
@@ -74,26 +65,6 @@ python -X utf8 scripts/fusion.py \
 
 - ✅ **融合**：技能列表、记忆文件、学习记录、工具配置
 - ❌ **不融合**：IDENTITY.md、SOUL.md、AGENTS.md（由用户手动选择主人格）
-
-## 文件结构
-
-```
-persona-sync/
-├── SKILL.md                      # Skill 核心定义
-├── references/
-│   └── config_template.yaml      # 配置文件模板
-└── scripts/
-    ├── sync_to_github.py         # 人格同步脚本
-    └── fusion.py                 # 多端融合脚本
-```
-
-## 定时自动备份
-
-配合 OpenClaw cron 定时任务，每日自动执行：
-
-```
-0 4 * * * python -X utf8 scripts/sync_to_github.py
-```
 
 ## License
 
