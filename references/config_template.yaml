@@ -1,0 +1,35 @@
+# persona-sync 配置文件模板
+# 复制此文件为 persona_sync_config.yaml 并填入你的配置
+
+# === GitHub 配置（必填）===
+# GitHub 仓库 URL（不要包含 token，token 在下面单独配置）
+repo_url: "https://github.com/USERNAME/agent-persona.git"
+
+# GitHub Personal Access Token
+# 推荐使用 PAT（Personal Access Token），不要用密码
+# Token 需要 repo 权限
+github_token: "ghp_xxxxxxxxxxxxxxxxxxxx"
+
+# 分支名（默认 master）
+branch: "master"
+
+# === 同步配置 ===
+# 记忆文件保留天数
+memory_days: 14
+
+# 是否同步快照
+include_snapshots: true
+
+# === 多端融合配置 ===
+# 多端人格目录（用于融合模式）
+# fusion_sources:
+#   - "D:/path/to/device-A/.qclaw/workspace"
+#   - "D:/path/to/device-B/.qclaw/workspace"
+#   - "~/.config/another-agent/workspace"
+
+# 主角色 ID（融合时使用，默认为第一个）
+# primary_persona: "desktop-agent"
+
+# === 环境变量备选 ===
+# 如果不写在配置文件里，也可以设置环境变量 GITHUB_TOKEN
+# export GITHUB_TOKEN="ghp_xxxxx"
